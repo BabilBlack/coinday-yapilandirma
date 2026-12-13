@@ -54,6 +54,29 @@ def kart_denetle(k: dict, bugun: dt.date) -> list[str]:
     return h
 
 
+def tasarruf_denetle(t: dict) -> list[str]:
+    """TasarrufKurallari.makulDegil ile aynı denetim."""
+    h = []
+    if not 0.2 <= t["teslimBirikimOrani"] <= 0.8:
+        h.append("tasarruf: teslim birikim oranı (0.45 gibi yazılmalı)")
+    if not 30 <= t["enErkenTeslimGun"] <= 730:
+        h.append("tasarruf: en erken teslim günü")
+    if not 0 <= t["orgPesinOrani"] <= 1:
+        h.append("tasarruf: organizasyon peşin payı")
+    if not 0 <= t["orgKalanTaksit"] <= 24:
+        h.append("tasarruf: organizasyon taksit sayısı")
+    if t["azamiTutarKonut"] <= 0 or t["azamiTutarTasit"] <= 0:
+        h.append("tasarruf: azami tutar")
+    if not t.get("sirketler"):
+        h.append("tasarruf: şirket listesi boş")
+    for s in t.get("sirketler", []):
+        if not (0.01 <= s["enAz"] <= s["enCok"] <= 0.25):
+            h.append(f"tasarruf: {s['ad']} ücret aralığı")
+    if not t.get("kaynak"):
+        h.append("tasarruf: kaynak yok")
+    return h
+
+
 def denetle(j: dict, bugun: dt.date, banka_tarihi_zorunlu: bool = True) -> list[str]:
     """Sorunların listesi; boşsa yayınlanabilir.
 
@@ -97,6 +120,9 @@ def denetle(j: dict, bugun: dt.date, banka_tarihi_zorunlu: bool = True) -> list[
     kart = j.get("krediKarti")
     if kart is not None:
         hatalar.extend(kart_denetle(kart, bugun))
+    tasarruf = j.get("tasarruf")
+    if tasarruf is not None:
+        hatalar.extend(tasarruf_denetle(tasarruf))
     turler = j["turler"]
     for tur in ("konut", "tasit", "ihtiyac"):
         k = turler.get(tur)
