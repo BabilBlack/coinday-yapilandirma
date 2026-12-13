@@ -19,6 +19,41 @@ DESTEKLENEN_SURUM = 1
 ORAN_GECERLILIK_GUNU = 30
 
 
+def kart_denetle(k: dict, bugun: dt.date) -> list[str]:
+    """KartKurallari.makulDegil ile aynı denetim."""
+    h = []
+    asg = k.get("asgariDilimleri", [])
+    dil = k.get("azamiFaiz", {}).get("dilimler", [])
+    if not asg or not dil:
+        return ["krediKarti: dilim yok"]
+    if asg[-1].get("limiteKadar") is not None or dil[-1].get("borcAltinda") is not None:
+        h.append("krediKarti: son dilim sınırsız olmalı")
+    onceki = None
+    for d in asg:
+        if not 0.2 <= d["oran"] <= 0.4:
+            h.append(f"krediKarti: asgari oranı {d['oran']} (%20-%40 arası olmalı, ör. 0.2)")
+        s = d.get("limiteKadar")
+        if s is not None:
+            if onceki is not None and s <= onceki:
+                h.append("krediKarti: asgari dilim sırası")
+            onceki = s
+    onceki = None
+    for d in dil:
+        if not (0.5 <= d["akdi"] <= 15 and d["akdi"] <= d["gecikme"] <= 16):
+            h.append(f"krediKarti: faiz {d['akdi']}/{d['gecikme']} (aylık yüzde olmalı)")
+        s = d.get("borcAltinda")
+        if s is not None:
+            if onceki is not None and s <= onceki:
+                h.append("krediKarti: faiz dilim sırası")
+            onceki = s
+    if not (0 <= k["kkdf"] <= 0.5 and 0 <= k["bsmv"] <= 0.5):
+        h.append("krediKarti: vergi")
+    gec = dt.date.fromisoformat(k["azamiFaiz"]["gecerlilik"])
+    if gec > bugun + dt.timedelta(days=37):
+        h.append("krediKarti: faiz geçerlilik tarihi çok ileride")
+    return h
+
+
 def denetle(j: dict, bugun: dt.date, banka_tarihi_zorunlu: bool = True) -> list[str]:
     """Sorunların listesi; boşsa yayınlanabilir.
 
@@ -59,6 +94,9 @@ def denetle(j: dict, bugun: dt.date, banka_tarihi_zorunlu: bool = True) -> list[
         hatalar.append("guncelleme, oranTarihi'nden önce olamaz (uygulama yeni dosyayı tanımaz)")
     if not 0 <= j.get("tahsisUcretiAzamiOrani", 0) <= 0.05:
         hatalar.append("tahsisUcretiAzamiOrani")
+    kart = j.get("krediKarti")
+    if kart is not None:
+        hatalar.extend(kart_denetle(kart, bugun))
     turler = j["turler"]
     for tur in ("konut", "tasit", "ihtiyac"):
         k = turler.get(tur)
