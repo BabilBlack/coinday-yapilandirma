@@ -1,0 +1,148 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-13",
+  "kaynak": "KKDF/BSMV: ihtiyaç ve taşıtta %15/%15, konutta %0. İhtiyaç kredisi vade sınırları: BDDK 13 Şubat 2025 kararı (125.000 TL'ye kadar 36 ay, 250.000 TL'ye kadar 24 ay, üstü 12 ay). Resmî kaynaktan teyit edilmeli.",
+  "oranTarihi": "2026-12-12",
+  "oranKaynagi": "Banka ilanları ve karşılaştırma siteleri (hesapkurdu, hangikredi, hesap.com, teklifimgelsin), 8-12 Aralık 2026. Kampanyalı başlangıç oranları; kaynaklar çeliştiğinde banka alınmadı. Haftalık elle güncellenir.",
+  "tahsisUcretiAzamiOrani": 0.005,
+  "turler": {
+    "konut": {
+      "kkdf": 0,
+      "bsmv": 0,
+      "azamiVade": 240,
+      "varsayilanVade": 120
+    },
+    "tasit": {
+      "kkdf": 0.15,
+      "bsmv": 0.15,
+      "azamiVade": 48,
+      "varsayilanVade": 24
+    },
+    "ihtiyac": {
+      "kkdf": 0.15,
+      "bsmv": 0.15,
+      "azamiVade": 36,
+      "varsayilanVade": 12,
+      "vadeSinirlari": [
+        {
+          "tutaraKadar": 12500000,
+          "azamiVade": 36
+        },
+        {
+          "tutaraKadar": 25000000,
+          "azamiVade": 24
+        },
+        {
+          "tutaraKadar": null,
+          "azamiVade": 12
+        }
+      ]
+    }
+  },
+  "bankalar": [
+    {
+      "banka": "Akbank",
+      "oranlar": {
+        "konut": 2.95,
+        "tasit": 3.18
+      }
+    },
+    {
+      "banka": "Albaraka Türk",
+      "oranlar": {
+        "ihtiyac": 3.9
+      }
+    },
+    {
+      "banka": "Anadolubank",
+      "oranlar": {
+        "ihtiyac": 3.09
+      }
+    },
+    {
+      "banka": "DenizBank",
+      "oranlar": {
+        "ihtiyac": 2.99
+      }
+    },
+    {
+      "banka": "Enpara",
+      "oranlar": {
+        "ihtiyac": 2.89
+      }
+    },
+    {
+      "banka": "Garanti BBVA",
+      "oranlar": {
+        "konut": 3.09,
+        "tasit": 3.4
+      }
+    },
+    {
+      "banka": "HSBC",
+      "oranlar": {
+        "ihtiyac": 3.78
+      }
+    },
+    {
+      "banka": "Halkbank",
+      "oranlar": {
+        "konut": 2.99,
+        "ihtiyac": 4.99
+      }
+    },
+    {
+      "banka": "ICBC Turkey",
+      "oranlar": {
+        "konut": 3.83
+      }
+    },
+    {
+      "banka": "ING",
+      "oranlar": {
+        "ihtiyac": 2.99,
+        "tasit": 3.29
+      }
+    },
+    {
+      "banka": "QNB",
+      "oranlar": {
+        "konut": 2.99,
+        "ihtiyac": 2.69
+      }
+    },
+    {
+      "banka": "TEB",
+      "oranlar": {
+        "konut": 3.25,
+        "ihtiyac": 3.99
+      }
+    },
+    {
+      "banka": "Vakıf Katılım",
+      "oranlar": {
+        "ihtiyac": 3.99
+      }
+    },
+    {
+      "banka": "VakıfBank",
+      "oranlar": {
+        "konut": 2.84,
+        "ihtiyac": 3.89
+      }
+    },
+    {
+      "banka": "Ziraat Bankası",
+      "oranlar": {
+        "konut": 2.89,
+        "ihtiyac": 4.39
+      }
+    },
+    {
+      "banka": "Ziraat Katılım",
+      "oranlar": {
+        "konut": 2.89
+      }
+    }
+  ]
+}
