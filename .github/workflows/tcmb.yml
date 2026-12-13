@@ -1,5 +1,7 @@
-# TCMB'nin haftalık kredi faizi ortalamalarını kredi.json'a işler.
-# Kaynak kod: Coin Day projesi, arac/tcmb_oranlari.py. Kurulum: docs/yapilandirma.md
+# TCMB'nin haftalık kredi faizi ortalamalarını ve aylık kredi kartı azami faizlerini
+# kredi.json'a işler.
+# Kaynak kod: Coin Day projesi, arac/tcmb_oranlari.py ve arac/tcmb_kart_faizi.py.
+# Kurulum: docs/yapilandirma.md
 # Gerekli gizli değer: EVDS_ANAHTAR (Settings → Secrets and variables → Actions).
 name: TCMB kredi faizleri
 
@@ -30,7 +32,12 @@ jobs:
         env:
           EVDS_ANAHTAR: ${{ secrets.EVDS_ANAHTAR }}
         run: python arac/tcmb_oranlari.py kredi.json
+      - name: Kredi kartı azami faizini işle
+        # Biri başarısız olursa diğeri yine yazılsın; görev yine de kırmızı görünür.
+        if: ${{ !cancelled() }}
+        run: python arac/tcmb_kart_faizi.py kredi.json
       - name: Değiştiyse yayınla
+        if: ${{ !cancelled() }}
         run: |
           if git diff --quiet -- kredi.json; then
             echo "Değişiklik yok."
