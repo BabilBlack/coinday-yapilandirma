@@ -194,5 +194,36 @@
         }
       ]
     }
+  },
+  "tasarruf": {
+    "kaynak": "Teslim: BDDK talimatı, 1 Temmuz 2026 (birikim %45, en erken 180 gün; basında duyuruldu, tam metni yayımlanmadı). Tutar sınırları: BDDK, 1 Ekim 2026. Organizasyon ücreti aralıkları karşılaştırma sitelerinden, gösterge niteliğinde.",
+    "teslimBirikimOrani": 0.45,
+    "enErkenTeslimGun": 180,
+    "orgPesinOrani": 0.5,
+    "orgKalanTaksit": 4,
+    "azamiTutarKonut": 6250000000,
+    "azamiTutarTasit": 625000000,
+    "sirketler": [
+      {
+        "ad": "Eminevim",
+        "enAz": 0.05,
+        "enCok": 0.1
+      },
+      {
+        "ad": "Katılımevim",
+        "enAz": 0.08,
+        "enCok": 0.1
+      },
+      {
+        "ad": "Fuzulev",
+        "enAz": 0.07,
+        "enCok": 0.12
+      },
+      {
+        "ad": "Birevim",
+        "enAz": 0.05,
+        "enCok": 0.1
+      }
+    ]
   }
 }
