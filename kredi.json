@@ -145,5 +145,14 @@
         "konut": 2.89
       }
     }
-  ]
+  ],
+  "piyasaOrtalamasi": {
+    "hafta": "2026-12-04",
+    "kaynak": "TCMB EVDS, Kredi Faiz Oranları (Akım): bankaların o hafta açtığı TL kredilerin ağırlıklı ortalama yıllık efektif faizi. Konut yalnızca sabit faizli.",
+    "yillikEfektif": {
+      "ihtiyac": 60.6,
+      "tasit": 47.79,
+      "konut": 41.1
+    }
+  }
 }
