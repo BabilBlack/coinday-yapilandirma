@@ -2,7 +2,7 @@
   "surum": 1,
   "guncelleme": "2026-12-13",
   "kuralTarihi": "2026-12-13",
-  "kaynak": "KKDF/BSMV: ihtiyaç ve taşıtta %15/%15, konutta %0. İhtiyaç kredisi vade sınırları: BDDK 13 Şubat 2025 kararı (125.000 TL'ye kadar 36 ay, 250.000 TL'ye kadar 24 ay, üstü 12 ay). Resmî kaynaktan teyit edilmeli.",
+  "kaynak": "KKDF/BSMV: ihtiyaç ve taşıtta %15/%15 (BSMV: CK 7345, RG 07.07.2023), konutta %0. İhtiyaç kredisi vade sınırları: BDDK 13.02.2025/11152 (125.000 TL'ye kadar 36 ay, 250.000 TL'ye kadar 24 ay, üstü 12 ay). Taşıt: BDDK 21.02.2022/10099, aracın fiyatına göre vade ve kredi/fiyat oranı (yerli üretim elektrikli araçlar için 06.03.2025/11158). Konut erken kapama: Konut Finansmanı Sözleşmeleri Yönetmeliği (sabit faizde, kalan vade 36 ay ve altı %1, üstü %2). 13.12.2026'da resmî metinlerden teyit edildi.",
   "oranTarihi": "2026-12-12",
   "oranKaynagi": "Banka ilanları ve karşılaştırma siteleri (hesapkurdu, hangikredi, hesap.com, teklifimgelsin), 8-12 Aralık 2026. Kampanyalı başlangıç oranları; kaynaklar çeliştiğinde banka alınmadı. Haftalık elle güncellenir.",
   "tahsisUcretiAzamiOrani": 0.005,
@@ -11,13 +11,50 @@
       "kkdf": 0,
       "bsmv": 0,
       "azamiVade": 240,
-      "varsayilanVade": 120
+      "varsayilanVade": 120,
+      "erkenKapama": [
+        {
+          "kalanAyaKadar": 36,
+          "oran": 0.01
+        },
+        {
+          "kalanAyaKadar": null,
+          "oran": 0.02
+        }
+      ]
     },
     "tasit": {
       "kkdf": 0.15,
       "bsmv": 0.15,
       "azamiVade": 48,
-      "varsayilanVade": 24
+      "varsayilanVade": 24,
+      "aracSinirlari": [
+        {
+          "fiyataKadar": 40000000,
+          "azamiVade": 48,
+          "azamiOran": 0.7
+        },
+        {
+          "fiyataKadar": 80000000,
+          "azamiVade": 36,
+          "azamiOran": 0.5
+        },
+        {
+          "fiyataKadar": 120000000,
+          "azamiVade": 24,
+          "azamiOran": 0.3
+        },
+        {
+          "fiyataKadar": 200000000,
+          "azamiVade": 12,
+          "azamiOran": 0.2
+        },
+        {
+          "fiyataKadar": null,
+          "azamiVade": 0,
+          "azamiOran": 0
+        }
+      ]
     },
     "ihtiyac": {
       "kkdf": 0.15,
@@ -196,7 +233,7 @@
     }
   },
   "tasarruf": {
-    "kaynak": "Teslim: BDDK talimatı, 1 Temmuz 2026 (birikim %45, en erken 180 gün; basında duyuruldu, tam metni yayımlanmadı). Tutar sınırları: BDDK, 1 Ekim 2026. Organizasyon ücreti aralıkları karşılaştırma sitelerinden, gösterge niteliğinde.",
+    "kaynak": "Teslim: BDDK talimatı, 1 Temmuz 2026 (birikim %45, en erken 180 gün; talimat metni yayımlanmadı, basından). Tutar sınırları: BDDK 30.07.2026/11537, 1 Ekim 2026 (taşıt sözleşmesi en çok 6.250.000 TL, tüm sözleşmeler toplamı 62.500.000 TL). Organizasyon ücreti aralıkları karşılaştırma sitelerinden, gösterge niteliğinde.",
     "teslimBirikimOrani": 0.45,
     "enErkenTeslimGun": 180,
     "orgPesinOrani": 0.5,
