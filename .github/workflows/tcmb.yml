@@ -1,0 +1,43 @@
+# TCMB'nin haftalık kredi faizi ortalamalarını kredi.json'a işler.
+# Kaynak kod: Coin Day projesi, arac/tcmb_oranlari.py. Kurulum: docs/yapilandirma.md
+# Gerekli gizli değer: EVDS_ANAHTAR (Settings → Secrets and variables → Actions).
+name: TCMB kredi faizleri
+
+on:
+  schedule:
+    # TCMB haftalık veriyi perşembe/cuma yayımlar. Salı ve cumartesi 09:00 (TSİ) yoklanır;
+    # değişiklik yoksa hiçbir şey yazılmaz.
+    - cron: "0 6 * * 2,6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kredi-json
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: TCMB verisini işle
+        env:
+          EVDS_ANAHTAR: ${{ secrets.EVDS_ANAHTAR }}
+        run: python arac/tcmb_oranlari.py kredi.json
+      - name: Değiştiyse yayınla
+        run: |
+          if git diff --quiet -- kredi.json; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kredi.json
+          git commit -m "TCMB ortalamalari $(date -u +%F)"
+          git push
