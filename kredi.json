@@ -154,5 +154,45 @@
       "tasit": 47.79,
       "konut": 41.1
     }
+  },
+  "krediKarti": {
+    "kaynak": "Asgari: BDDK Kurul Kararı 19.11.2026/11605 (limite göre). Azami faiz: TCMB, geçerlilik 1.12.2026 (dönem borcuna göre, aylık ilan edilir). KKDF/BSMV %15/%15.",
+    "kkdf": 0.15,
+    "bsmv": 0.15,
+    "asgariDilimleri": [
+      {
+        "limiteKadar": 10000000,
+        "oran": 0.2
+      },
+      {
+        "limiteKadar": 20000000,
+        "oran": 0.3
+      },
+      {
+        "limiteKadar": null,
+        "oran": 0.4
+      }
+    ],
+    "azamiFaiz": {
+      "gecerlilik": "2026-12-01",
+      "dilimler": [
+        {
+          "borcAltinda": 3000000,
+          "akdi": 3.08,
+          "gecikme": 3.38
+        },
+        {
+          "borcAltinda": 18000000,
+          "sinirDahil": true,
+          "akdi": 3.58,
+          "gecikme": 3.88
+        },
+        {
+          "borcAltinda": null,
+          "akdi": 4.08,
+          "gecikme": 4.38
+        }
+      ]
+    }
   }
 }
