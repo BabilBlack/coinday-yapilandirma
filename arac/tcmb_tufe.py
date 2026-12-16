@@ -26,31 +26,52 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tcmb_oranlari import Sorun, _alan, _getir, _norm, _sayi  # noqa: E402
 from yapilandirma_yayinla import denetle, tufe_denetle  # noqa: E402
 
-# Denenecek veri grupları (TÜFE 2003=100, TÜİK). İlk eşleşen kullanılır.
-VERI_GRUPLARI = ["bie_tukfiy4"]
-KAYNAK_METNI = "TÜİK, Tüketici Fiyat Endeksi (2003=100), TCMB EVDS üzerinden"
+# Önce denenecek veri grupları; bulunamazsa EVDS grup listesinden "tüketici fiyat" adlı,
+# arşivde olmayan gruplar aranır. (17 Ara 2026: bie_tukfiy4 = 2003=100 serisi arşive alınmış,
+# seri adları "GENEL (Tüketici) (Arşiv)" biçiminde; TÜİK baz yılını değiştirdi.)
+VERI_GRUPLARI: list[str] = []
+KAYNAK_METNI = "TÜİK, Tüketici Fiyat Endeksi, TCMB EVDS üzerinden"
 AY_SAYISI = 36
 
 
+def _arsiv(ad: str) -> bool:
+    return "arşiv" in ad or "arsiv" in ad
+
+
 def seri_bul(seri_listesi: object) -> str:
-    """Genel endeks serisinin kodu: adında 'tüketici fiyat' ve 'genel' geçen, 'değişim'
-    geçmeyen tek seri."""
+    """Genel endeks serisinin kodu: adında 'genel' ve 'tüketici'/'tüfe' geçen; 'değişim' ve
+    'arşiv' geçmeyen tek seri (ör. "GENEL (Tüketici)", "Tüketici Fiyat Endeksi Genel")."""
     satirlar = seri_listesi if isinstance(seri_listesi, list) else _alan(seri_listesi, "items")
     if not isinstance(satirlar, list):
         raise Sorun("seri listesi beklenen biçimde değil")
     adaylar = []
     for s in satirlar:
         ad = _norm(_alan(s, "SERIE_NAME") or "")
-        if ("tüketici fiyat" in ad or "tufe" in ad or "tüfe" in ad) and "genel" in ad:
-            if "değişim" not in ad and "degisim" not in ad:
+        if "genel" in ad and ("tüketici" in ad or "tufe" in ad or "tüfe" in ad):
+            if "değişim" not in ad and "degisim" not in ad and not _arsiv(ad):
                 adaylar.append((ad, _alan(s, "SERIE_CODE")))
     if len(adaylar) != 1:
         adlar = "; ".join(a for a, _ in adaylar) or "yok"
-        # Teşhis: seri adı kalıbı tutmazsa gruptaki adları günlüğe yaz (adlar gizli değil).
-        for s in satirlar[:60]:
+        # Teşhis: kalıp tutmazsa gruptaki adları günlüğe yaz (adlar gizli değil).
+        for s in satirlar[:15]:
             print("  seri:", _alan(s, "SERIE_CODE"), "|", _alan(s, "SERIE_NAME"))
         raise Sorun(f"TÜFE genel endeksi tek seri olarak bulunamadı (adaylar: {adlar})")
     return adaylar[0][1]
+
+
+def gruplari_bul(grup_listesi: object) -> list[str]:
+    """EVDS grup listesinden arşivde olmayan 'tüketici fiyat' grupları."""
+    satirlar = grup_listesi if isinstance(grup_listesi, list) else _alan(grup_listesi, "items")
+    if not isinstance(satirlar, list):
+        raise Sorun("grup listesi beklenen biçimde değil")
+    bulunan = []
+    for g in satirlar:
+        ad = _norm(_alan(g, "DATAGROUP_NAME") or "")
+        if "tüketici fiyat" in ad and not _arsiv(ad):
+            kod = _alan(g, "DATAGROUP_CODE")
+            print("  grup:", kod, "|", _alan(g, "DATAGROUP_NAME"))
+            bulunan.append(kod)
+    return bulunan
 
 
 def aylik_degerler(seriler: object, kod: str) -> dict[str, float]:
@@ -111,7 +132,13 @@ def main(argv: list[str]) -> int:
             if not anahtar:
                 raise Sorun("EVDS_ANAHTAR ortam değişkeni yok")
             kod = None
-            for grup in VERI_GRUPLARI:
+            gruplar = list(VERI_GRUPLARI)
+            try:
+                gruplar += [g for g in gruplari_bul(_getir("datagroups/mode=0&type=json", anahtar))
+                            if g not in gruplar]
+            except (Sorun, OSError, ValueError) as e:
+                print(f"grup listesi alınamadı: {e}")
+            for grup in gruplar:
                 try:
                     kod = seri_bul(_getir(f"serieList/type=json&code={grup}", anahtar))
                     break
