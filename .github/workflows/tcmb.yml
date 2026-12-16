@@ -1,6 +1,6 @@
-# TCMB'nin haftalık kredi faizi ortalamalarını ve aylık kredi kartı azami faizlerini
-# kredi.json'a işler.
-# Kaynak kod: Coin Day projesi, arac/tcmb_oranlari.py ve arac/tcmb_kart_faizi.py.
+# TCMB'nin haftalık kredi faizi ortalamalarını, aylık kredi kartı azami faizlerini ve
+# TÜİK TÜFE endeksini kredi.json'a işler.
+# Kaynak kod: Coin Day projesi, arac/tcmb_oranlari.py, arac/tcmb_kart_faizi.py, arac/tcmb_tufe.py.
 # Kurulum: docs/yapilandirma.md
 # Gerekli gizli değer: EVDS_ANAHTAR (Settings → Secrets and variables → Actions).
 name: TCMB kredi faizleri
@@ -36,6 +36,12 @@ jobs:
         # Biri başarısız olursa diğeri yine yazılsın; görev yine de kırmızı görünür.
         if: ${{ !cancelled() }}
         run: python arac/tcmb_kart_faizi.py kredi.json
+      - name: TÜFE endeksini işle
+        # Raporlardaki (ücretsiz) enflasyona göre karşılaştırma için (aylık; değişmediyse yazılmaz).
+        if: ${{ !cancelled() }}
+        env:
+          EVDS_ANAHTAR: ${{ secrets.EVDS_ANAHTAR }}
+        run: python arac/tcmb_tufe.py kredi.json
       - name: Değiştiyse yayınla
         if: ${{ !cancelled() }}
         run: |
