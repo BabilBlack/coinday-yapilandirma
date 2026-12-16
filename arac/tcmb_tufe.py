@@ -46,6 +46,9 @@ def seri_bul(seri_listesi: object) -> str:
                 adaylar.append((ad, _alan(s, "SERIE_CODE")))
     if len(adaylar) != 1:
         adlar = "; ".join(a for a, _ in adaylar) or "yok"
+        # Teşhis: seri adı kalıbı tutmazsa gruptaki adları günlüğe yaz (adlar gizli değil).
+        for s in satirlar[:60]:
+            print("  seri:", _alan(s, "SERIE_CODE"), "|", _alan(s, "SERIE_NAME"))
         raise Sorun(f"TÜFE genel endeksi tek seri olarak bulunamadı (adaylar: {adlar})")
     return adaylar[0][1]
 
