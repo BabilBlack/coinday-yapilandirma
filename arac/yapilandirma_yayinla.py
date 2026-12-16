@@ -54,6 +54,32 @@ def kart_denetle(k: dict, bugun: dt.date) -> list[str]:
     return h
 
 
+def tufe_denetle(t: dict, bugun: dt.date) -> list[str]:
+    """TÜFE endeksi (2003=100): "YYYY-AA" → değer. Uygulamadaki makulDegil ile aynı."""
+    hatalar = []
+    endeks = t.get("endeks")
+    if not isinstance(endeks, dict) or not endeks:
+        return ["tufe.endeks boş"]
+    aylar = {}
+    for k, v in endeks.items():
+        try:
+            y, a = (int(x) for x in k.split("-"))
+        except ValueError:
+            hatalar.append(f"tufe ayı {k}")
+            continue
+        if not 1 <= a <= 12 or not isinstance(v, (int, float)) or not 50 <= v <= 1_000_000:
+            hatalar.append(f"tufe {k}: {v}")
+            continue
+        aylar[y * 12 + a - 1] = float(v)
+    for k in sorted(aylar):
+        once = aylar.get(k - 1)
+        if once and not 0.95 <= aylar[k] / once <= 1.3:
+            hatalar.append(f"tufe aylık değişimi makul değil ({k // 12}-{k % 12 + 1:02d})")
+    if aylar and max(aylar) > bugun.year * 12 + bugun.month - 1:
+        hatalar.append("tufe ayı gelecekte")
+    return hatalar
+
+
 def tasarruf_denetle(t: dict) -> list[str]:
     """TasarrufKurallari.makulDegil ile aynı denetim."""
     h = []
@@ -123,6 +149,9 @@ def denetle(j: dict, bugun: dt.date, banka_tarihi_zorunlu: bool = True) -> list[
     tasarruf = j.get("tasarruf")
     if tasarruf is not None:
         hatalar.extend(tasarruf_denetle(tasarruf))
+    tufe = j.get("tufe")
+    if tufe is not None:
+        hatalar.extend(tufe_denetle(tufe, bugun))
     turler = j["turler"]
     for tur in ("konut", "tasit", "ihtiyac"):
         k = turler.get(tur)
